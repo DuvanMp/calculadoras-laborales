@@ -33,6 +33,13 @@ Mientras esté en el plan gratis de Vercel, **no agregues publicidad** (es solo 
 
 Con dominio propio: define la variable `SITE_URL` (por ejemplo `https://tudominio.com`) para que el sitemap y las URL canónicas usen ese dominio.
 
+### Subdominio `herramientas.digitalmasters.online`
+
+1. En Vercel: este proyecto → **Settings → Domains → Add** → `herramientas.digitalmasters.online`.
+2. En GoDaddy (DNS de `digitalmasters.online`): crear el registro **CNAME** `herramientas` con el valor que muestre Vercel.
+3. Cuando el dominio esté en "Valid Configuration", definir en Vercel la variable `SITE_URL=https://herramientas.digitalmasters.online` y redesplegar. No definirla antes: las URL canónicas apuntarían a un dominio que todavía no responde.
+4. Agregar el sitio como propiedad en Google Search Console y enviar `/sitemap.xml`.
+
 ## Agregar una calculadora
 
 1. Crea la carpeta con su `index.html` (copia una existente).

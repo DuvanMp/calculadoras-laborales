@@ -31,7 +31,7 @@ const footer = `
 <footer class="wrap foot">
   <p><strong>Importante:</strong> los resultados son una estimación de referencia según la legislación laboral colombiana vigente. No reemplazan la asesoría de un contador o abogado laboral.</p>
   <p>Valores 2026: salario mínimo $1.750.905 (Decreto 1469 de 2025) y auxilio de transporte $249.095 (Decreto 1470 de 2025).</p>
-  <p>Hecho por <a href="https://duvan-martinez.vercel.app" target="_blank" rel="noopener">Duvan Martínez</a></p>
+  <p>Hecho por <a href="https://www.digitalmasters.online" target="_blank" rel="noopener">Duvan Martínez</a></p>
 </footer>`
 
 // Nombre del sitio para Google (en vez de "Vercel") y vista previa al compartir

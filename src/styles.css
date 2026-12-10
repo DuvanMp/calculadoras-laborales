@@ -120,3 +120,6 @@ details p { padding-bottom: 14px; }
   .top-inner { padding: 10px 0; }
   .menu { width: 100%; }
 }
+
+.hero.slim { padding-bottom: 40px; }
+.content .lead { font-size: 1.125rem; }

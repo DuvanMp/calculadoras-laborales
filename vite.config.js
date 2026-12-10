@@ -11,6 +11,9 @@ const PAGES = [
   { path: '/prima/', file: 'prima/index.html', label: 'Prima' },
   { path: '/cesantias/', file: 'cesantias/index.html', label: 'Cesantías' },
   { path: '/liquidacion/', file: 'liquidacion/index.html', label: 'Liquidación' },
+  { path: '/privacidad/', file: 'privacidad/index.html', label: 'Privacidad', legal: true },
+  { path: '/terminos/', file: 'terminos/index.html', label: 'Términos', legal: true },
+  { path: '/contacto/', file: 'contacto/index.html', label: 'Contacto', legal: true },
 ]
 
 // Dominio público: en Vercel se toma solo; con dominio propio, cámbialo aquí.
@@ -22,7 +25,7 @@ const header = (current) => `
   <div class="wrap top-inner">
     <a class="logo" href="/"><b>$</b>${SITE}</a>
     <nav class="menu" aria-label="Calculadoras">
-      ${PAGES.slice(1).map((p) => `<a href="${p.path}"${p.path === current ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
+      ${PAGES.slice(1).filter((p) => !p.legal).map((p) => `<a href="${p.path}"${p.path === current ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
     </nav>
   </div>
 </header>`
@@ -31,6 +34,7 @@ const footer = `
 <footer class="wrap foot">
   <p><strong>Importante:</strong> los resultados son una estimación de referencia según la legislación laboral colombiana vigente. No reemplazan la asesoría de un contador o abogado laboral.</p>
   <p>Valores 2026: salario mínimo $1.750.905 (Decreto 1469 de 2025) y auxilio de transporte $249.095 (Decreto 1470 de 2025).</p>
+  <p class="legal-links">${PAGES.filter((p) => p.legal).map((p) => `<a href="${p.path}">${p.label}</a>`).join(' · ')}</p>
   <p>Hecho por <a href="https://www.digitalmasters.online" target="_blank" rel="noopener">Duvan Martínez</a></p>
 </footer>`
 

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de salario integral Colombia 2026 | Mínimo 13 salarios y neto</title>
+  <meta name="description" content="Calcula tu salario integral en Colombia 2026: mínimo de 13 salarios mínimos, base del 70 % para aportes, salud, pensión y cuánto te llega al mes." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!--HEADER-->
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">Mínimo 13 salarios mínimos</span>
+        <h1>Calculadora de salario integral</h1>
+        <p>Revisa si tu salario integral cumple el mínimo legal y cuánto te queda después de salud, pensión y fondo de solidaridad.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool">
+        <form onsubmit="return false">
+          <label class="field">Salario integral mensual
+            <input id="salario" inputmode="numeric" autocomplete="off" />
+          </label>
+          <p class="note">El resultado no incluye retención en la fuente, que depende de tus deducciones personales.</p>
+        </form>
+        <div class="result" aria-live="polite">
+          <span class="big-label">Te llega al mes (antes de retención)</span>
+          <span class="big" id="valor">$0</span>
+          <dl class="lines">
+            <div><dt>Mínimo legal 2026 (13 salarios mínimos)</dt><dd id="r-min">$0</dd></div>
+            <div><dt>Base para aportes (70 %)</dt><dd id="r-ibc">$0</dd></div>
+            <div><dt>Salud (4 %)</dt><dd id="r-salud">$0</dd></div>
+            <div><dt>Pensión (4 %)</dt><dd id="r-pension">$0</dd></div>
+            <div><dt>Fondo de solidaridad</dt><dd id="r-fsp">$0</dd></div>
+            <div><dt>Parte salarial equivalente</dt><dd id="r-base">$0</dd></div>
+          </dl>
+          <p class="note" id="r-nota"></p>
+          <button class="share" id="share" type="button">Compartir resultado</button>
+        </div>
+      </div>
+
+      <article class="content narrow">
+        <section>
+          <h2>¿Qué es el salario integral?</h2>
+          <p>Es un salario que ya incluye el pago de prestaciones sociales. Por ley debe ser de al menos 13 salarios mínimos: 10 de salario y 3 (el 30 %) por el factor prestacional. Con el mínimo de 2026 son $22.761.765.</p>
+          <p class="formula">Base de aportes = salario integral × 70 %</p>
+          <p>Salud y pensión se calculan sobre el 70 % del salario integral, no sobre el total.</p>
+        </section>
+        <section>
+          <h2>Ejemplo resuelto</h2>
+          <p>Una persona tiene un salario integral de $25.000.000, por encima del mínimo de $22.761.765.</p>
+          <ul>
+            <li>Base para aportes: $25.000.000 × 70 % = <strong>$17.500.000</strong>.</li>
+            <li>Salud (4 %): $700.000. Pensión (4 %): $700.000.</li>
+            <li>Fondo de solidaridad (1 %, porque la base supera 4 salarios mínimos): $175.000.</li>
+            <li>Le llegan al mes: $25.000.000 − $1.575.000 = <strong>$23.425.000</strong>, antes de retención en la fuente.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Preguntas frecuentes</h2>
+          <details><summary>¿Con salario integral me pagan prima y cesantías?</summary><p>No. El 30 % del factor prestacional ya cubre prima, cesantías y sus intereses. Las vacaciones sí se mantienen.</p></details>
+          <details><summary>¿Se pagan horas extras?</summary><p>No, el salario integral cubre también recargos y horas extras, dentro de los límites legales de la jornada.</p></details>
+          <details><summary>¿Se puede pactar un integral menor a 13 salarios?</summary><p>No. Si se paga por debajo del mínimo, el pacto no es válido y el trabajador puede reclamar sus prestaciones.</p></details>
+          <details><summary>¿Los aportes los paga solo el trabajador?</summary><p>No. Esta calculadora muestra solo el descuento al trabajador. El empleador también aporta salud, pensión, caja de compensación y riesgos laborales sobre el 70 %.</p></details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <!--FOOTER-->
+  <script type="module" src="/src/salario-integral.js"></script>
+</body>
+</html>

@@ -145,6 +145,121 @@ export function horasExtras(salario, horas, periodo) {
   return { divisor, dominical, valorHora, filas, total: filas.reduce((a, f) => a + f.total, 0) }
 }
 
+
+// ── Vacaciones (CST arts. 186 y 192) ──────────────────────────
+// 15 días hábiles por año trabajado (base 360). Se pagan con el salario ordinario,
+// sin auxilio de transporte. Valor de cada día de vacaciones = salario ÷ 30.
+export function vacaciones(salario, ingreso, corte, disfrutados = 0) {
+  const diasTrab = dias360(ingreso, corte)
+  const causados = Math.round(((diasTrab * 15) / 360) * 100) / 100
+  const pendientes = Math.max(0, Math.round((causados - disfrutados) * 100) / 100)
+  const valorDia = salario / 30
+  return {
+    diasTrab, causados, pendientes, valorDia,
+    valor: Math.round(valorDia * pendientes),
+    valorAnio: Math.round(valorDia * 15),
+    maxCompensable: Math.round(Math.min(pendientes, 7.5) * 100) / 100, // art. 189: hasta la mitad
+  }
+}
+
+
+// ── Incapacidad médica (Decreto 780 de 2016 art. 3.2.1.10; Ley 100 de 1993) ──
+// Origen común: días 1-2 empleador (2/3, o 100 % si la empresa lo reconoce),
+// 3-90 EPS al 66,67 %, 91-180 EPS al 50 %, 181-540 fondo de pensiones al 50 %.
+// Origen laboral: ARL al 100 % desde el día 1. Ningún día baja del mínimo diario.
+export function incapacidad(salario, dias, { origen = 'comun', empleador100 = false } = {}, { smmlv }) {
+  const piso = smmlv / 30
+  const diario = salario / 30
+  const tramos = origen === 'laboral'
+    ? [{ desde: 1, hasta: 540, quien: 'ARL', pct: 1 }]
+    : [
+        { desde: 1, hasta: 2, quien: 'Empleador', pct: empleador100 ? 1 : 2 / 3 },
+        { desde: 3, hasta: 90, quien: 'EPS', pct: 2 / 3 },
+        { desde: 91, hasta: 180, quien: 'EPS', pct: 0.5 },
+        { desde: 181, hasta: 540, quien: 'Fondo de pensiones', pct: 0.5 },
+      ]
+  const filas = []
+  for (const t of tramos) {
+    const n = Math.max(0, Math.min(dias, t.hasta) - t.desde + 1)
+    if (!n) continue
+    const bruto = diario * t.pct
+    const porDia = Math.max(bruto, piso)
+    filas.push({ ...t, dias: n, porDia, alMinimo: bruto < piso, valor: Math.round(porDia * n) })
+  }
+  const total = filas.reduce((a, f) => a + f.valor, 0)
+  const salarioSinIncap = Math.round(diario * dias)
+  return { filas, total, diferencia: salarioSinIncap - total, excede: dias > 540 }
+}
+
+
+// ── Intereses de cesantías (Ley 52 de 1975) ────────────────────
+// Intereses = cesantías × 12 % × días / 360. Se pagan al trabajador antes del 31 de enero.
+// Si no se pagan a tiempo, el empleador debe pagar una sanción igual al valor de los intereses.
+export function interesesCesantias(salario, dias, valores) {
+  const r = cesantias(salario, dias, valores)
+  return { ...r, sancion: r.intereses }
+}
+
+// ── Salario integral (CST art. 132) ────────────────────────────
+// Mínimo 13 SMMLV (10 de salario + 30 % de factor prestacional).
+// Aportes a seguridad social sobre el 70 % del salario integral.
+export function salarioIntegral(integral, { smmlv }) {
+  const minimo = 13 * smmlv
+  const ibc = integral * 0.7
+  const salud = ibc * 0.04
+  const pension = ibc * 0.04
+  const fsp = ibc * fondoSolidaridad(ibc, smmlv)
+  const neto = integral - salud - pension - fsp
+  return {
+    minimo, cumpleMinimo: integral >= minimo,
+    salarioBase: Math.round(integral / 1.3), // parte salarial equivalente (sin el 30 %)
+    factorPrestacional: Math.round(integral - integral / 1.3),
+    ibc: Math.round(ibc), salud: Math.round(salud), pension: Math.round(pension), fsp: Math.round(fsp),
+    neto: Math.round(neto),
+  }
+}
+
+
+// ── Retención en la fuente por salarios, procedimiento 1 (ET arts. 383, 387, 388, 206) ──
+const TABLA_383 = [
+  [0, 95, 0, 0],
+  [95, 150, 0.19, 0],
+  [150, 360, 0.28, 10],
+  [360, 640, 0.33, 69],
+  [640, 945, 0.35, 162],
+  [945, 2300, 0.37, 268],
+  [2300, Infinity, 0.39, 770],
+]
+export function impuesto383(baseUVT) {
+  const t = TABLA_383.find(([d, h]) => baseUVT > d && baseUVT <= h)
+  return t ? (baseUVT - t[0]) * t[2] + t[3] : 0
+}
+
+export function retencionSalarios(ingreso, { dependientes = false, vivienda = 0, prepagada = 0, voluntarios = 0 } = {}, { smmlv, uvt }) {
+  const salud = ingreso * 0.04
+  const pension = ingreso * 0.04
+  const fsp = ingreso * fondoSolidaridad(ingreso, smmlv)
+  const subtotal = ingreso - salud - pension - fsp
+  const dedDep = dependientes ? Math.min(ingreso * 0.1, 32 * uvt) : 0
+  const dedViv = Math.min(vivienda, 100 * uvt)
+  const dedPre = Math.min(prepagada, 16 * uvt)
+  const deducciones = dedDep + dedViv + dedPre
+  const afc = Math.min(voluntarios, ingreso * 0.3, (3800 / 12) * uvt)
+  const rentaExenta25 = Math.min(0.25 * Math.max(0, subtotal - deducciones - afc), (790 / 12) * uvt)
+  const beneficios = deducciones + afc + rentaExenta25
+  const limite = Math.min(0.4 * subtotal, (1340 / 12) * uvt)
+  const aplicado = Math.min(beneficios, limite)
+  const base = Math.max(0, subtotal - aplicado)
+  const baseUVT = base / uvt
+  const retencion = Math.round((impuesto383(baseUVT) * uvt) / 1000) * 1000
+  return {
+    salud: Math.round(salud), pension: Math.round(pension), fsp: Math.round(fsp), subtotal: Math.round(subtotal),
+    deducciones: Math.round(deducciones), afc: Math.round(afc), rentaExenta25: Math.round(rentaExenta25),
+    limite: Math.round(limite), aplicado: Math.round(aplicado), base: Math.round(base),
+    baseUVT: Math.round(baseUVT * 100) / 100, retencion,
+  }
+}
+
 export const pesos = (n) =>
   new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n)
 

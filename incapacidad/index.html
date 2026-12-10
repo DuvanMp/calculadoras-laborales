@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de incapacidad médica Colombia 2026 | Cuánto pagan y quién paga</title>
+  <meta name="description" content="Calcula cuánto te pagan por una incapacidad médica en Colombia: días 1 y 2 el empleador, días 3 a 90 la EPS al 66,67 %, y después al 50 %. Incluye el mínimo diario." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!--HEADER-->
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">Enfermedad general y laboral</span>
+        <h1>Calculadora de incapacidad médica</h1>
+        <p>Mira cuánto te pagan por tus días de incapacidad y quién paga cada tramo: empleador, EPS o fondo de pensiones.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool">
+        <form onsubmit="return false">
+          <label class="field">Salario mensual (base de cotización)
+            <input id="salario" inputmode="numeric" autocomplete="off" />
+          </label>
+          <label class="field">Días de incapacidad
+            <input id="dias" inputmode="numeric" value="10" autocomplete="off" />
+          </label>
+          <label class="field">Origen de la incapacidad
+            <select id="origen">
+              <option value="comun">Enfermedad general o accidente no laboral</option>
+              <option value="laboral">Accidente de trabajo o enfermedad laboral</option>
+            </select>
+          </label>
+          <label class="field" id="f-emp">Primeros dos días
+            <select id="emp">
+              <option value="0">El empleador paga el 66,67 % (regla legal)</option>
+              <option value="1">Mi empresa paga el 100 %</option>
+            </select>
+          </label>
+          <p class="note">Ningún día se paga por debajo del salario mínimo diario. Si ganas el mínimo, recibes el 100 %.</p>
+        </form>
+        <div class="result" aria-live="polite">
+          <span class="big-label">Total que recibes por la incapacidad</span>
+          <span class="big" id="valor">$0</span>
+          <dl class="lines" id="detalle"></dl>
+          <p class="note" id="r-nota"></p>
+          <button class="share" id="share" type="button">Compartir resultado</button>
+        </div>
+      </div>
+
+      <article class="content narrow">
+        <section>
+          <h2>¿Quién paga la incapacidad y cuánto?</h2>
+          <p>En una incapacidad por enfermedad general o accidente no laboral, el pago cambia según los días:</p>
+          <ul>
+            <li><strong>Días 1 y 2:</strong> los paga el empleador.</li>
+            <li><strong>Días 3 a 90:</strong> los paga la EPS al 66,67 % del salario.</li>
+            <li><strong>Días 91 a 180:</strong> los paga la EPS al 50 %.</li>
+            <li><strong>Días 181 a 540:</strong> los paga el fondo de pensiones, también al 50 %.</li>
+          </ul>
+          <p>Si la incapacidad es por accidente de trabajo o enfermedad laboral, la ARL paga el 100 % desde el primer día.</p>
+          <p class="formula">Valor por día = salario ÷ 30 × porcentaje (nunca menos del mínimo diario)</p>
+        </section>
+        <section>
+          <h2>Ejemplo resuelto</h2>
+          <p>Una persona gana $3.000.000 y tiene una incapacidad de 10 días por enfermedad general. Su empresa aplica la regla legal.</p>
+          <ul>
+            <li>Valor diario del salario: $3.000.000 ÷ 30 = $100.000.</li>
+            <li>Días 1 y 2, a cargo del empleador al 66,67 %: 2 × $66.667 = <strong>$133.333</strong>.</li>
+            <li>Días 3 a 10, a cargo de la EPS al 66,67 %: 8 × $66.667 = <strong>$533.333</strong>.</li>
+          </ul>
+          <p>Recibe en total <strong>$666.667</strong>, frente a los $1.000.000 que habría ganado trabajando esos 10 días.</p>
+        </section>
+        <section>
+          <h2>Preguntas frecuentes</h2>
+          <details><summary>¿Los dos primeros días se pagan al 100 %?</summary><p>La regla general es el 66,67 % del salario a cargo del empleador. Muchas empresas, por política interna o convención colectiva, pagan el 100 %. Por eso la calculadora te deja elegir.</p></details>
+          <details><summary>¿Cuánto es lo mínimo que pagan por día?</summary><p>El salario mínimo diario, es decir, el salario mínimo dividido entre 30. Con el salario mínimo de 2026 son unos $58.363 por día.</p></details>
+          <details><summary>¿Las incapacidades se suman?</summary><p>Las incapacidades con el mismo diagnóstico y sin una interrupción de más de 30 días se cuentan como una sola. Así se llega a los tramos de 90 y 180 días.</p></details>
+          <details><summary>¿Qué requisitos pide la EPS?</summary><p>Estar afiliado como cotizante y tener aportes pagados, por lo general al menos cuatro semanas, según tu caso. Consulta con tu EPS.</p></details>
+          <details><summary>¿Quién cobra la incapacidad a la EPS?</summary><p>Normalmente la tramita el empleador ante la EPS y te la paga a ti. Si eres independiente, la reclamas tú directamente y los dos primeros días no se pagan.</p></details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <!--FOOTER-->
+  <script type="module" src="/src/incapacidad.js"></script>
+</body>
+</html>

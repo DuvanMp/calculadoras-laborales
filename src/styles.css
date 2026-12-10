@@ -32,7 +32,7 @@ p { margin: 0; }
 .top-inner { display: flex; align-items: center; gap: 16px; min-height: 64px; flex-wrap: wrap; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.0625rem; margin-right: auto; }
 .logo b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: var(--ink); font-size: 1rem; }
-.menu { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.menu { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; justify-content: flex-end; }
 .menu a { text-decoration: none; font-size: .9375rem; font-weight: 600; padding: 8px 12px; border-radius: 999px; white-space: nowrap; opacity: .85; }
 .menu a:hover { opacity: 1; background: rgba(255,255,255,.08); }
 .menu a[aria-current='page'] { background: var(--accent); color: var(--ink); opacity: 1; }
@@ -118,7 +118,7 @@ details p { padding-bottom: 14px; }
   .hero { padding: 28px 0 80px; }
   .hol-list li { grid-template-columns: 64px 1fr auto; gap: 10px; padding: 10px 12px; }
   .top-inner { padding: 10px 0; }
-  .menu { width: 100%; }
+  .menu { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
 }
 
 .hero.slim { padding-bottom: 40px; }

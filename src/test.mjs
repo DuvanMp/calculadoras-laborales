@@ -98,3 +98,99 @@ console.log('✓ Todas las pruebas pasaron')
   assert.equal(r.total, Math.round(8337.642857 * 1.25 * 2) + Math.round(8337.642857 * 0.35 * 3))
   console.log('✓ Horas extras')
 }
+
+// ── Vacaciones ──
+{
+  const { vacaciones } = await import('./calculos.js')
+  // Un año completo: 15 días; con $3.000.000 → $1.500.000
+  const a = vacaciones(3000000, '2025-01-01', '2025-12-31')
+  assert.equal(a.diasTrab, 360)
+  assert.equal(a.causados, 15)
+  assert.equal(a.valor, 1500000)
+  // Seis meses: 7,5 días
+  assert.equal(vacaciones(3000000, '2026-01-01', '2026-06-30').causados, 7.5)
+  // Ya disfrutó 5 de 15
+  const b = vacaciones(3000000, '2025-01-01', '2025-12-31', 5)
+  assert.equal(b.pendientes, 10)
+  assert.equal(b.valor, 1000000)
+  assert.equal(b.maxCompensable, 7.5)
+  // No quedan negativos
+  assert.equal(vacaciones(3000000, '2026-01-01', '2026-03-31', 10).pendientes, 0)
+  console.log('✓ Vacaciones')
+}
+
+// ── Incapacidad ──
+{
+  const { incapacidad } = await import('./calculos.js')
+  // $3.000.000, 10 días, origen común: 2 días empleador + 8 EPS al 66,67 %
+  const a = incapacidad(3000000, 10, {}, v)
+  assert.equal(a.filas.length, 2)
+  assert.equal(a.filas[0].dias, 2)
+  assert.equal(a.filas[0].valor, Math.round(100000 * (2 / 3) * 2))
+  assert.equal(a.filas[1].dias, 8)
+  assert.equal(a.filas[1].valor, Math.round(100000 * (2 / 3) * 8))
+  // Con el mínimo, nunca baja del mínimo diario: 100 %
+  const b = incapacidad(v.smmlv, 5, {}, v)
+  assert.equal(b.total, Math.round((v.smmlv / 30) * 5))
+  assert.ok(b.filas.every((f) => f.alMinimo))
+  // 100 días: tramos 2 + 88 + 10
+  const c = incapacidad(6000000, 100, {}, v)
+  assert.deepEqual(c.filas.map((f) => f.dias), [2, 88, 10])
+  assert.equal(c.filas[2].valor, 1000000)
+  // Con $3.000.000 el 50 % queda por debajo del mínimo diario: se paga el mínimo
+  const d = incapacidad(3000000, 100, {}, v)
+  assert.equal(d.filas[2].alMinimo, true)
+  assert.equal(d.filas[2].valor, Math.round(v.smmlv / 30 * 10))
+  // Origen laboral: 100 % desde el día 1
+  assert.equal(incapacidad(3000000, 4, { origen: 'laboral' }, v).total, 400000)
+  // Empresa que paga 100 % los dos primeros días
+  assert.equal(incapacidad(3000000, 2, { empleador100: true }, v).total, 200000)
+  console.log('✓ Incapacidad')
+}
+
+// ── Intereses de cesantías y salario integral ──
+{
+  const { interesesCesantias, salarioIntegral } = await import('./calculos.js')
+  const a = interesesCesantias(v.smmlv, 360, v)       // mínimo + auxilio = $2.000.000
+  assert.equal(a.cesantias, 2000000)
+  assert.equal(a.intereses, 240000)
+  assert.equal(a.sancion, 240000)
+  const b = interesesCesantias(4000000, 180, v)       // sin auxilio, medio año
+  assert.equal(b.cesantias, 2000000)
+  assert.equal(b.intereses, 120000)
+  // Salario integral de 13 SMMLV
+  const i = salarioIntegral(13 * v.smmlv, v)
+  assert.equal(i.cumpleMinimo, true)
+  assert.equal(i.minimo, 13 * v.smmlv)
+  assert.equal(i.ibc, Math.round(13 * v.smmlv * 0.7))
+  assert.equal(i.salud, Math.round(13 * v.smmlv * 0.7 * 0.04))
+  assert.equal(salarioIntegral(10 * v.smmlv, v).cumpleMinimo, false)
+  // 13 SMMLV × 70 % = 9,1 SMMLV → fondo de solidaridad 1 %
+  assert.equal(i.fsp, Math.round(13 * v.smmlv * 0.7 * 0.01))
+  console.log('✓ Intereses de cesantías y salario integral')
+}
+
+// ── Retención en la fuente ──
+{
+  const { retencionSalarios, impuesto383 } = await import('./calculos.js')
+  // Tabla: puntos de control
+  assert.equal(impuesto383(95), 0)
+  assert.equal(Math.round(impuesto383(150) * 100) / 100, 10.45)
+  assert.equal(Math.round(impuesto383(360) * 100) / 100, 68.8)
+  assert.ok(Math.abs(impuesto383(2400) - (100 * 0.39 + 770)) < 1e-9)
+  // $8.000.000 sin deducciones: base ≈ 104 UVT → ≈ $92.000
+  const a = retencionSalarios(8000000, {}, v)
+  assert.equal(a.fsp, 80000)
+  assert.equal(a.subtotal, 7280000)
+  assert.equal(a.rentaExenta25, 1820000)
+  assert.equal(a.base, 5460000)
+  assert.equal(a.retencion, 92000)
+  // Salario bajo: sin retención
+  assert.equal(retencionSalarios(4000000, {}, v).retencion, 0)
+  // Dependientes reducen la retención
+  assert.ok(retencionSalarios(8000000, { dependientes: true }, v).retencion < 92000)
+  // Límite global del 40 %: nunca más del 40 % del subtotal
+  const b = retencionSalarios(20000000, { dependientes: true, vivienda: 5000000, prepagada: 800000, voluntarios: 5000000 }, v)
+  assert.ok(b.aplicado <= b.limite)
+  console.log('✓ Retención en la fuente')
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de intereses de cesantías 2026 Colombia | 12 % anual</title>
+  <meta name="description" content="Calcula los intereses de tus cesantías (12 % anual) que te pagan en enero, y la sanción si no te los pagan a tiempo. Fórmula y fechas explicadas." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!--HEADER-->
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">Se pagan antes del 31 de enero</span>
+        <h1>Calculadora de intereses de cesantías</h1>
+        <p>Calcula cuánto te deben pagar de intereses sobre tus cesantías, según el salario y los días trabajados en el año.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool">
+        <form onsubmit="return false">
+          <label class="field">Salario básico mensual
+            <input id="salario" inputmode="numeric" autocomplete="off" />
+            <small>Si tu salario es variable, usa el promedio del último año.</small>
+          </label>
+          <div class="row">
+            <label class="field">Desde
+              <input id="desde" type="date" />
+            </label>
+            <label class="field">Hasta
+              <input id="hasta" type="date" />
+            </label>
+          </div>
+          <p class="note">Por defecto calcula el año completo. Cambia las fechas si entraste o saliste durante el año.</p>
+        </form>
+        <div class="result" aria-live="polite">
+          <span class="big-label">Intereses de cesantías</span>
+          <span class="big" id="valor">$0</span>
+          <dl class="lines">
+            <div><dt>Cesantías del periodo</dt><dd id="r-ces">$0</dd></div>
+            <div><dt>Salario + auxilio</dt><dd id="r-base">$0</dd></div>
+            <div><dt>Días trabajados</dt><dd id="r-dias">0</dd></div>
+            <div><dt>Sanción si no los pagan a tiempo</dt><dd id="r-san">$0</dd></div>
+          </dl>
+          <p class="note">Los intereses se pagan directamente al trabajador, antes del 31 de enero del año siguiente.</p>
+          <button class="share" id="share" type="button">Compartir resultado</button>
+        </div>
+      </div>
+
+      <article class="content narrow">
+        <section>
+          <h2>¿Cómo se calculan los intereses de las cesantías?</h2>
+          <p>Los intereses son el 12 % anual sobre tus cesantías. Si trabajaste menos de un año, se pagan en proporción a los días trabajados.</p>
+          <p class="formula">Cesantías = (salario + auxilio) × días ÷ 360</p>
+          <p class="formula">Intereses = cesantías × 12 % × días ÷ 360</p>
+        </section>
+        <section>
+          <h2>Ejemplo resuelto</h2>
+          <p>Una persona gana $4.000.000 y trabajó todo el año 2026, así que no recibe auxilio de transporte.</p>
+          <ul>
+            <li>Cesantías: $4.000.000 × 360 ÷ 360 = <strong>$4.000.000</strong>.</li>
+            <li>Intereses: $4.000.000 × 12 % = <strong>$480.000</strong>.</li>
+          </ul>
+          <p>Si el empleador no le paga esos intereses antes del 31 de enero, debe pagarle además una sanción de $480.000, igual al valor de los intereses.</p>
+        </section>
+        <section>
+          <h2>Preguntas frecuentes</h2>
+          <details><summary>¿Cuándo me deben pagar los intereses?</summary><p>Antes del 31 de enero de cada año, por el año anterior. Se pagan directamente a ti, no al fondo de cesantías.</p></details>
+          <details><summary>¿Qué pasa si no me los pagan a tiempo?</summary><p>El empleador debe pagarte, además de los intereses, una sanción de un valor igual al de los intereses. Es lo que muestra la calculadora como sanción.</p></details>
+          <details><summary>¿Cuál es la diferencia con las cesantías?</summary><p>Las cesantías se consignan en tu fondo antes del 14 de febrero. Los intereses se te pagan a ti en enero.</p></details>
+          <details><summary>¿Tengo derecho si renuncio o me despiden?</summary><p>Sí. Los intereses proporcionales se pagan en la liquidación final junto con las cesantías.</p></details>
+          <details><summary>¿Entra el auxilio de transporte?</summary><p>Sí. Si ganas hasta dos salarios mínimos, el auxilio de transporte se suma al salario para calcular cesantías e intereses.</p></details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <!--FOOTER-->
+  <script type="module" src="/src/intereses-cesantias.js"></script>
+</body>
+</html>

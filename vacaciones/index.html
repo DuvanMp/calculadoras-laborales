@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de vacaciones Colombia 2026 | Días causados y valor en dinero</title>
+  <meta name="description" content="Calcula cuántos días de vacaciones tienes (15 días hábiles por año) y cuánto te pagan en dinero según tu salario. Incluye vacaciones compensadas y preguntas frecuentes." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!--HEADER-->
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">15 días hábiles por año</span>
+        <h1>Calculadora de vacaciones</h1>
+        <p>Mira cuántos días de vacaciones has causado, cuántos te faltan por tomar y cuánto valen en dinero.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool">
+        <form onsubmit="return false">
+          <label class="field">Salario básico mensual
+            <input id="salario" inputmode="numeric" autocomplete="off" />
+          </label>
+          <div class="row">
+            <label class="field">Fecha de ingreso
+              <input id="ingreso" type="date" />
+            </label>
+            <label class="field">Calcular hasta
+              <input id="corte" type="date" />
+            </label>
+          </div>
+          <label class="field">Días de vacaciones que ya disfrutaste
+            <input id="disfrutados" inputmode="decimal" placeholder="0" autocomplete="off" />
+          </label>
+          <p class="note">Pon la fecha en que empezaste a trabajar. Si ya tomaste vacaciones, escribe los días hábiles que disfrutaste.</p>
+        </form>
+        <div class="result" aria-live="polite">
+          <span class="big-label">Vacaciones pendientes en dinero</span>
+          <span class="big" id="valor">$0</span>
+          <dl class="lines">
+            <div><dt>Días trabajados</dt><dd id="r-trab">0</dd></div>
+            <div><dt>Días de vacaciones causados</dt><dd id="r-caus">0</dd></div>
+            <div><dt>Días pendientes</dt><dd id="r-pend">0</dd></div>
+            <div><dt>Valor de cada día</dt><dd id="r-dia">$0</dd></div>
+            <div><dt>Máximo que puedes compensar en dinero</dt><dd id="r-comp">0 días</dd></div>
+          </dl>
+          <p class="note" id="r-nota"></p>
+          <button class="share" id="share" type="button">Compartir resultado</button>
+        </div>
+      </div>
+
+      <article class="content narrow">
+        <section>
+          <h2>¿Cómo se calculan las vacaciones?</h2>
+          <p>Por cada año de trabajo tienes derecho a 15 días hábiles de descanso remunerado. Si trabajaste menos de un año, los días se causan en proporción al tiempo trabajado.</p>
+          <p class="formula">Días causados = días trabajados × 15 ÷ 360</p>
+          <p class="formula">Valor = salario mensual ÷ 30 × días de vacaciones</p>
+          <p>Las vacaciones se pagan con el salario ordinario. No incluyen el auxilio de transporte.</p>
+        </section>
+        <section>
+          <h2>Ejemplo resuelto</h2>
+          <p>Una persona con salario de $2.500.000 entró el 1 de enero de 2025 y quiere saber sus vacaciones al 30 de junio de 2026, sin haber tomado ninguna.</p>
+          <ul>
+            <li>Días trabajados (base 360): 540.</li>
+            <li>Días causados: 540 × 15 ÷ 360 = <strong>22,5 días</strong>.</li>
+            <li>Valor de cada día: $2.500.000 ÷ 30 = <strong>$83.333</strong>.</li>
+            <li>Vacaciones pendientes: 22,5 × $83.333 = <strong>$1.875.000</strong>.</li>
+          </ul>
+          <p>De esos 22,5 días, podría compensar en dinero hasta 7,5 si acuerda con su empleador. El resto debe disfrutarlo.</p>
+        </section>
+        <section>
+          <h2>Preguntas frecuentes</h2>
+          <details><summary>¿Cuántos días de vacaciones me corresponden?</summary><p>15 días hábiles por cada año de servicio. Se cuentan los días hábiles según tu jornada: si trabajas de lunes a viernes no cuentan los sábados, y si trabajas de lunes a sábado sí cuentan.</p></details>
+          <details><summary>¿Me pueden pagar las vacaciones en dinero?</summary><p>Solo hasta la mitad de los días. Lo normal es disfrutar al menos 6 días continuos por año, y el resto se puede compensar en dinero si tú y el empleador lo acuerdan. Cuando termina el contrato, las vacaciones pendientes sí se pagan completas en la liquidación.</p></details>
+          <details><summary>¿Se pueden acumular vacaciones?</summary><p>Por regla general se pueden acumular hasta por dos años. Solo se acumulan más años en casos especiales, como trabajadores técnicos, especializados o de confianza.</p></details>
+          <details><summary>¿Las horas extras cuentan en las vacaciones?</summary><p>No. Para las vacaciones se toma el salario ordinario. Si tu salario es variable, se promedia lo devengado en el último año.</p></details>
+          <details><summary>¿Quién decide cuándo se toman?</summary><p>El empleador señala la fecha, a más tardar dentro del año siguiente a que se causaron, y debe avisarte con 15 días de anticipación.</p></details>
+          <details><summary>¿Las vacaciones incluyen el sábado?</summary><p>Depende de tu jornada. Si trabajas de lunes a sábado, el sábado cuenta como día hábil. Si trabajas de lunes a viernes, no cuenta. Los domingos y festivos nunca cuentan.</p></details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <!--FOOTER-->
+  <script type="module" src="/src/vacaciones.js"></script>
+</body>
+</html>

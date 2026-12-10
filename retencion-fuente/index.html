@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de retención en la fuente por salarios 2026 Colombia | Art. 383</title>
+  <meta name="description" content="Calcula la retención en la fuente de tu salario en Colombia 2026 con el procedimiento 1: aportes, dependientes, vivienda, prepagada, renta exenta del 25 % y la tabla del art. 383." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!--HEADER-->
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">Procedimiento 1 · UVT 2026: $52.374</span>
+        <h1>Calculadora de retención en la fuente por salarios</h1>
+        <p>Calcula cuánto te retienen de impuesto de renta cada mes sobre tu salario, con las deducciones más comunes.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool">
+        <form onsubmit="return false">
+          <label class="field">Ingreso laboral mensual
+            <input id="salario" inputmode="numeric" autocomplete="off" />
+            <small>Salario más comisiones y otros pagos laborales del mes, sin auxilio de transporte.</small>
+          </label>
+          <label class="field">Intereses de crédito de vivienda (mensual)
+            <input id="vivienda" inputmode="numeric" placeholder="0" autocomplete="off" />
+          </label>
+          <label class="field">Medicina prepagada (mensual)
+            <input id="prepagada" inputmode="numeric" placeholder="0" autocomplete="off" />
+          </label>
+          <label class="field">Aportes voluntarios a pensión o AFC (mensual)
+            <input id="voluntarios" inputmode="numeric" placeholder="0" autocomplete="off" />
+          </label>
+          <label class="field">¿Tienes dependientes económicos?
+            <select id="dep">
+              <option value="0">No</option>
+              <option value="1">Sí (hijos, cónyuge o padres que dependen de ti)</option>
+            </select>
+          </label>
+          <p class="note">Las deducciones deben estar soportadas y haberlas informado a tu empleador.</p>
+        </form>
+        <div class="result" aria-live="polite">
+          <span class="big-label">Retención en la fuente del mes</span>
+          <span class="big" id="valor">$0</span>
+          <dl class="lines" id="detalle"></dl>
+          <p class="note" id="r-nota"></p>
+          <button class="share" id="share" type="button">Compartir resultado</button>
+        </div>
+      </div>
+
+      <article class="content narrow">
+        <section>
+          <h2>¿Cómo se calcula la retención en la fuente por salarios?</h2>
+          <p>Con el procedimiento 1, tu empleador depura cada mes tu ingreso así:</p>
+          <ol>
+            <li>Resta los aportes obligatorios a salud, pensión y fondo de solidaridad.</li>
+            <li>Resta las deducciones: dependientes (10 % del ingreso, máximo 32 UVT), intereses de vivienda (máximo 100 UVT) y medicina prepagada (máximo 16 UVT).</li>
+            <li>Resta la renta exenta del 25 % (máximo 790 UVT al año) y los aportes voluntarios a pensión o AFC.</li>
+            <li>Deducciones y rentas exentas juntas no pueden pasar del 40 % ni de 1.340 UVT al año.</li>
+            <li>Convierte la base a UVT y aplica la tabla del artículo 383 del Estatuto Tributario.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Tabla del artículo 383</h2>
+          <ul>
+            <li>Hasta 95 UVT: sin retención.</li>
+            <li>De 95 a 150 UVT: 19 % sobre lo que exceda 95 UVT.</li>
+            <li>De 150 a 360 UVT: 28 % sobre lo que exceda 150 UVT, más 10 UVT.</li>
+            <li>De 360 a 640 UVT: 33 % sobre lo que exceda 360 UVT, más 69 UVT.</li>
+            <li>De 640 a 945 UVT: 35 % sobre lo que exceda 640 UVT, más 162 UVT.</li>
+            <li>De 945 a 2.300 UVT: 37 % sobre lo que exceda 945 UVT, más 268 UVT.</li>
+            <li>Más de 2.300 UVT: 39 % sobre lo que exceda 2.300 UVT, más 770 UVT.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Ejemplos resueltos</h2>
+          <p><strong>Ingreso de $8.000.000, sin deducciones.</strong> Salud $320.000, pensión $320.000 y fondo de solidaridad $80.000. Quedan $7.280.000. La renta exenta del 25 % es $1.820.000, así que la base gravable es $5.460.000, es decir 104,25 UVT. La retención es (104,25 − 95) × 19 % = 1,76 UVT, unos <strong>$92.000</strong>.</p>
+          <p><strong>Ingreso de $12.000.000, sin deducciones.</strong> Después de aportes quedan $10.920.000. Con la renta exenta del 25 % ($2.730.000), la base es $8.190.000, es decir 156,38 UVT. La retención es (156,38 − 150) × 28 % + 10 UVT = 11,79 UVT, unos <strong>$617.000</strong>.</p>
+          <p><strong>El mismo ingreso de $12.000.000 con dependientes e intereses de vivienda de $1.500.000.</strong> Las deducciones suman $2.700.000, y con la renta exenta se llega al límite del 40 % ($4.368.000). La base baja a $6.552.000 (125,10 UVT) y la retención es de unos <strong>$300.000</strong>.</p>
+        </section>
+        <section>
+          <h2>Preguntas frecuentes</h2>
+          <details><summary>¿La retención es un impuesto adicional?</summary><p>No. Es un pago anticipado de tu impuesto de renta. Si te retuvieron de más, lo descuentas al declarar renta.</p></details>
+          <details><summary>¿Por qué cambia de un mes a otro?</summary><p>Porque se calcula sobre lo que recibes cada mes. Si un mes recibes comisiones, bonos o la prima, la base sube y la retención también.</p></details>
+          <details><summary>¿Qué es el procedimiento 2?</summary><p>Es otra forma de calcular en la que se fija un porcentaje cada seis meses y se aplica igual todos los meses. Esta calculadora usa el procedimiento 1, que es el más común.</p></details>
+          <details><summary>¿Qué es la UVT?</summary><p>Es la Unidad de Valor Tributario que fija la DIAN cada año. En 2026 vale $52.374.</p></details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <!--FOOTER-->
+  <script type="module" src="/src/retencion-fuente.js"></script>
+</body>
+</html>

@@ -46,9 +46,9 @@ const seo = (page) => {
   return `${og}\n<script type="application/ld+json">${JSON.stringify(data)}</script>`
 }
 
+// Cloudflare Web Analytics (sin cookies). El token es público: identifica el sitio, no da acceso.
 const analytics = `
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>`
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a974def770d04b6a95dc883e6ae26cc0"}'></script>`
 
 export default defineConfig({
   build: {

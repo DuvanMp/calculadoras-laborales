@@ -53,4 +53,4 @@ Con dominio propio: define la variable `SITE_URL` (por ejemplo `https://tudomini
 - Build: `npm run build`. Salida: `dist`.
 - Variable `SITE_URL` (Settings → Variables and secrets): ahora `https://calculadoras-laborales.pages.dev`; cuando el subdominio esté activo, cambiarla a `https://herramientas.digitalmasters.online` y volver a desplegar.
 - Dominio: CNAME `herramientas` → `calculadoras-laborales.pages.dev` en el DNS de GoDaddy.
-- Vercel Analytics solo funciona en Vercel: en Cloudflare su script responde 404 sin afectar el sitio. Para medir visitas usar el Web Analytics de Cloudflare u otra herramienta.
+- Visitas: Cloudflare Web Analytics (panel de Cloudflare → Observability → Analytics → Web analytics, sitio `herramientas.digitalmasters.online`). El script está en `vite.config.js`. Ya no se usa Vercel Analytics.

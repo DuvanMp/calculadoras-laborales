@@ -45,3 +45,12 @@ Con dominio propio: define la variable `SITE_URL` (por ejemplo `https://tudomini
 1. Crea la carpeta con su `index.html` (copia una existente).
 2. Agrega su lógica en `src/calculos.js` y una prueba en `src/test.mjs`.
 3. Súmala a la lista `PAGES` en `vite.config.js` (menú, sitemap y build).
+
+
+## Publicar en Cloudflare Pages (hosting actual)
+
+- Proyecto `calculadoras-laborales` en Cloudflare Pages, conectado a este repositorio (rama `main`). Cada `git push` compila y publica solo.
+- Build: `npm run build`. Salida: `dist`.
+- Variable `SITE_URL` (Settings → Variables and secrets): ahora `https://calculadoras-laborales.pages.dev`; cuando el subdominio esté activo, cambiarla a `https://herramientas.digitalmasters.online` y volver a desplegar.
+- Dominio: CNAME `herramientas` → `calculadoras-laborales.pages.dev` en el DNS de GoDaddy.
+- Vercel Analytics solo funciona en Vercel: en Cloudflare su script responde 404 sin afectar el sitio. Para medir visitas usar el Web Analytics de Cloudflare u otra herramienta.

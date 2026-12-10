@@ -8,6 +8,7 @@ const PAGES = [
   { path: '/', file: 'index.html', label: 'Inicio' },
   { path: '/festivos/', file: 'festivos/index.html', label: 'Festivos' },
   { path: '/salario-neto/', file: 'salario-neto/index.html', label: 'Salario neto' },
+  { path: '/horas-extras/', file: 'horas-extras/index.html', label: 'Horas extras' },
   { path: '/prima/', file: 'prima/index.html', label: 'Prima' },
   { path: '/cesantias/', file: 'cesantias/index.html', label: 'Cesantías' },
   { path: '/liquidacion/', file: 'liquidacion/index.html', label: 'Liquidación' },

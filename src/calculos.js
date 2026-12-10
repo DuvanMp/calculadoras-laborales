@@ -108,6 +108,43 @@ export function cesantias(salario, dias, { smmlv, auxilio }) {
   return { base, aux, dias: d, cesantias: Math.round(ces), intereses: Math.round(intereses) }
 }
 
+
+// ── Horas extras y recargos (CST arts. 159-168, 179; Ley 2466 de 2025) ──
+// Periodos con el divisor de la hora ordinaria y el recargo dominical/festivo vigentes.
+export const PERIODOS_HE = {
+  p1: { divisor: 220, dominical: 0.8, texto: '1 de enero a 30 de junio de 2026' },
+  p2: { divisor: 220, dominical: 0.9, texto: '1 a 14 de julio de 2026' },
+  p3: { divisor: 210, dominical: 0.9, texto: '15 de julio de 2026 a 30 de junio de 2027' },
+  p4: { divisor: 210, dominical: 1.0, texto: 'desde el 1 de julio de 2027' },
+}
+
+export const periodoHE = (iso) =>
+  iso >= '2027-07-01' ? 'p4' : iso >= '2026-07-15' ? 'p3' : iso >= '2026-07-01' ? 'p2' : 'p1'
+
+// Tipos de hora: porcentaje sobre la hora ordinaria. El recargo nocturno dentro de la
+// jornada solo suma el 35 %, porque la hora ordinaria ya está pagada en el salario.
+export const TIPOS_HE = [
+  { id: 'nocturno', nombre: 'Recargo nocturno (jornada ordinaria)', pct: () => 0.35, soloRecargo: true },
+  { id: 'extraDiurna', nombre: 'Hora extra diurna', pct: () => 0.25 },
+  { id: 'extraNocturna', nombre: 'Hora extra nocturna', pct: () => 0.75 },
+  { id: 'domDiurno', nombre: 'Dominical o festivo diurno', pct: (dom) => dom },
+  { id: 'domNocturno', nombre: 'Dominical o festivo nocturno', pct: (dom) => dom + 0.35 },
+  { id: 'extraDiurnaDom', nombre: 'Extra diurna dominical o festiva', pct: (dom) => dom + 0.25 },
+  { id: 'extraNocturnaDom', nombre: 'Extra nocturna dominical o festiva', pct: (dom) => dom + 0.75 },
+]
+
+export function horasExtras(salario, horas, periodo) {
+  const { divisor, dominical } = PERIODOS_HE[periodo]
+  const valorHora = salario / divisor
+  const filas = TIPOS_HE.map((t) => {
+    const pct = Math.round(t.pct(dominical) * 100) / 100
+    const factor = t.soloRecargo ? pct : 1 + pct
+    const cant = Number(horas[t.id]) || 0
+    return { id: t.id, nombre: t.nombre, pct, valorHoraTipo: valorHora * factor, horas: cant, total: Math.round(valorHora * factor * cant) }
+  })
+  return { divisor, dominical, valorHora, filas, total: filas.reduce((a, f) => a + f.total, 0) }
+}
+
 export const pesos = (n) =>
   new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n)
 

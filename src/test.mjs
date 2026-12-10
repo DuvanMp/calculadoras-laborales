@@ -68,3 +68,33 @@ console.log('✓ Todas las pruebas pasaron')
   assert.equal(L2.dias.mes, 15)
   console.log('✓ Liquidación')
 }
+
+// ── Horas extras y recargos ──
+{
+  const { horasExtras, periodoHE } = await import('./calculos.js')
+  assert.equal(periodoHE('2026-03-01'), 'p1')
+  assert.equal(periodoHE('2026-07-10'), 'p2')
+  assert.equal(periodoHE('2026-12-10'), 'p3')
+  assert.equal(periodoHE('2027-07-01'), 'p4')
+  const h = (o, p) => horasExtras(v.smmlv, o, p)
+  const near = (a, b) => assert.ok(Math.abs(a - b) <= 1, `${a} vs ${b}`)
+  // Mínimo 2026 con divisor 210: hora ordinaria ≈ $8.338
+  near(h({}, 'p3').valorHora, 8337.64)
+  const f = (o, p, id) => h(o, p).filas.find((x) => x.id === id).valorHoraTipo
+  // Valores por hora publicados (actualícese): 15 jul – 31 dic 2026
+  near(f({}, 'p3', 'extraDiurna'), 10422)
+  near(f({}, 'p3', 'extraNocturna'), 14591)
+  near(f({}, 'p3', 'nocturno'), 2918)       // solo el recargo
+  near(f({}, 'p3', 'domDiurno'), 15841)
+  near(f({}, 'p3', 'domNocturno'), 18759)
+  near(f({}, 'p3', 'extraDiurnaDom'), 17926)
+  near(f({}, 'p3', 'extraNocturnaDom'), 22095)
+  // Antes del 1 de julio: dominical 80 %, divisor 220
+  near(f({}, 'p1', 'extraDiurnaDom'), 16315)  // 1,05 × 1.750.905/220 ... = 8.368,6... → 105 %
+  assert.equal(h({}, 'p1').filas.find((x) => x.id === 'extraNocturnaDom').pct, 1.55)
+  assert.equal(h({}, 'p4').filas.find((x) => x.id === 'domDiurno').pct, 1)
+  // Total: 2 extras diurnas + 3 recargos nocturnos
+  const r = h({ extraDiurna: 2, nocturno: 3 }, 'p3')
+  assert.equal(r.total, Math.round(8337.642857 * 1.25 * 2) + Math.round(8337.642857 * 0.35 * 3))
+  console.log('✓ Horas extras')
+}

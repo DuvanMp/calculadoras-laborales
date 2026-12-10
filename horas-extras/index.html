@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de horas extras y recargos 2026 Colombia | Nocturno, dominical y festivo</title>
+  <meta name="description" content="Calcula tus horas extras y recargos en Colombia 2026: extra diurna y nocturna, recargo nocturno desde las 7 p. m., dominical y festivo al 90 %. Con la jornada de 42 horas." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!--HEADER-->
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">Ley 2466 de 2025 · Actualizada</span>
+        <h1>Calculadora de horas extras y recargos</h1>
+        <p>Escribe tu salario y cuántas horas trabajaste de cada tipo. Usa los porcentajes y la jornada vigentes en Colombia.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool">
+        <form onsubmit="return false">
+          <label class="field">Salario básico mensual
+            <input id="salario" inputmode="numeric" autocomplete="off" />
+          </label>
+          <label class="field">¿En qué fecha trabajaste esas horas?
+            <select id="periodo">
+              <option value="p1">1 de enero a 30 de junio de 2026</option>
+              <option value="p2">1 a 14 de julio de 2026</option>
+              <option value="p3">15 de julio de 2026 a 30 de junio de 2027</option>
+              <option value="p4">Desde el 1 de julio de 2027</option>
+            </select>
+          </label>
+          <div class="row">
+            <label class="field">Recargo nocturno (horas de tu jornada, 7 p. m. a 6 a. m.)
+              <input id="h-nocturno" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </label>
+            <label class="field">Extra diurna
+              <input id="h-extraDiurna" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </label>
+          </div>
+          <div class="row">
+            <label class="field">Extra nocturna
+              <input id="h-extraNocturna" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </label>
+            <label class="field">Dominical o festivo diurno
+              <input id="h-domDiurno" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </label>
+          </div>
+          <div class="row">
+            <label class="field">Dominical o festivo nocturno
+              <input id="h-domNocturno" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </label>
+            <label class="field">Extra diurna dominical o festiva
+              <input id="h-extraDiurnaDom" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </label>
+          </div>
+          <label class="field">Extra nocturna dominical o festiva
+            <input id="h-extraNocturnaDom" inputmode="decimal" placeholder="0" autocomplete="off" />
+          </label>
+          <p class="note">Las horas extras son las que pasan de tu jornada. El recargo nocturno es para horas dentro de tu jornada ordinaria. Se aceptan medias horas (por ejemplo 1,5).</p>
+        </form>
+        <div class="result" aria-live="polite">
+          <span class="big-label">Total a recibir por estas horas</span>
+          <span class="big" id="valor">$0</span>
+          <dl class="lines" id="detalle"></dl>
+          <p class="note" id="r-nota"></p>
+          <button class="share" id="share" type="button">Compartir resultado</button>
+        </div>
+      </div>
+
+      <article class="content narrow">
+        <section>
+          <h2>¿Cómo se calculan las horas extras y los recargos?</h2>
+          <p>Primero se calcula el valor de la hora ordinaria dividiendo el salario mensual entre las horas que se trabajan al mes. Luego se le suma el porcentaje de cada tipo de hora.</p>
+          <p class="formula">Valor hora ordinaria = salario mensual ÷ 210 (desde el 15 de julio de 2026; antes era 220)</p>
+          <p>El divisor cambió porque la jornada máxima bajó de 44 a 42 horas semanales. Cada hora ordinaria vale ahora más, y por eso también valen más las horas extras.</p>
+        </section>
+        <section>
+          <h2>Porcentajes vigentes</h2>
+          <ul>
+            <li><strong>Extra diurna:</strong> 25 %.</li>
+            <li><strong>Extra nocturna:</strong> 75 %.</li>
+            <li><strong>Recargo nocturno:</strong> 35 %. El trabajo nocturno empieza a las 7 p. m. y termina a las 6 a. m.</li>
+            <li><strong>Dominical o festivo:</strong> 80 % hasta el 30 de junio de 2026, 90 % desde el 1 de julio de 2026 y 100 % desde el 1 de julio de 2027.</li>
+            <li><strong>Los recargos se suman.</strong> Una hora nocturna en domingo con el 90 % paga 125 %. Una hora extra nocturna en domingo paga 165 %.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Preguntas frecuentes</h2>
+          <details><summary>¿Desde qué hora es nocturno el trabajo en Colombia?</summary><p>Desde las 7 p. m. hasta las 6 a. m. Antes de la Ley 2466 de 2025 empezaba a las 9 p. m.</p></details>
+          <details><summary>¿El auxilio de transporte entra en el valor de la hora?</summary><p>No. La hora ordinaria se calcula solo con el salario básico, sin auxilio de transporte.</p></details>
+          <details><summary>¿Cuántas horas extras se pueden trabajar?</summary><p>El máximo legal es de dos horas extras por día y doce por semana. Las horas extras deben estar autorizadas por el empleador.</p></details>
+          <details><summary>¿Por qué el recargo nocturno solo suma 35 %?</summary><p>Porque la hora ordinaria ya está pagada dentro de tu salario. Solo se te debe el recargo. En las horas extras sí se paga la hora completa más el porcentaje.</p></details>
+          <details><summary>¿Y si trabajo un domingo de forma ocasional?</summary><p>Se paga con el recargo dominical. Si el domingo se trabaja de manera habitual, además tienes derecho a un día de descanso compensatorio. Esta calculadora muestra el pago por hora y no incluye el descanso compensatorio.</p></details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <!--FOOTER-->
+  <script type="module" src="/src/horas-extras.js"></script>
+</body>
+</html>

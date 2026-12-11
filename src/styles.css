@@ -159,3 +159,11 @@ details p { padding-bottom: 14px; }
   .dd { flex: 1 1 140px; }
   .dd-list { position: static; margin-top: 6px; min-width: 0; box-shadow: none; }
 }
+
+/* El menú reutiliza <details>: anula los estilos de las preguntas frecuentes (tarjeta blanca). */
+.menu details.dd { background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0; color: #fff; }
+.menu details.dd + details.dd { margin-top: 0; }
+.menu .dd summary { padding: 8px 16px; color: #fff; font-weight: 700; }
+.menu .dd.has-current summary { color: var(--ink); }
+.menu .dd-list a { display: block; color: #fff; }
+.menu .dd-list a[aria-current='page'] { color: var(--ink); }

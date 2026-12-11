@@ -1,4 +1,4 @@
-# Calculadoras Laborales Colombia
+# Calculadoras Colombia
 
 Sitio estático con herramientas gratuitas para trabajadores en Colombia:
 

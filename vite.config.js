@@ -3,24 +3,24 @@ import { resolve } from 'node:path'
 import { writeFileSync } from 'node:fs'
 
 // Nombre del sitio y páginas. Al agregar una calculadora, súmala aquí.
-const SITE = 'Calculadoras Laborales Colombia'
+const SITE = 'Calculadoras Colombia'
 const PAGES = [
   { path: '/', file: 'index.html', label: 'Inicio' },
-  { path: '/festivos/', file: 'festivos/index.html', label: 'Festivos' },
-  { path: '/salario-neto/', file: 'salario-neto/index.html', label: 'Salario neto' },
-  { path: '/horas-extras/', file: 'horas-extras/index.html', label: 'Horas extras' },
-  { path: '/prima/', file: 'prima/index.html', label: 'Prima' },
-  { path: '/vacaciones/', file: 'vacaciones/index.html', label: 'Vacaciones' },
-  { path: '/incapacidad/', file: 'incapacidad/index.html', label: 'Incapacidad' },
-  { path: '/cesantias/', file: 'cesantias/index.html', label: 'Cesantías' },
-  { path: '/intereses-cesantias/', file: 'intereses-cesantias/index.html', label: 'Intereses de cesantías' },
-  { path: '/salario-integral/', file: 'salario-integral/index.html', label: 'Salario integral' },
-  { path: '/retencion-fuente/', file: 'retencion-fuente/index.html', label: 'Retención en la fuente' },
-  { path: '/liquidacion/', file: 'liquidacion/index.html', label: 'Liquidación' },
-  { path: '/interes-compuesto/', file: 'interes-compuesto/index.html', label: 'Interés compuesto' },
-  { path: '/cdt/', file: 'cdt/index.html', label: 'CDT' },
-  { path: '/prestamo/', file: 'prestamo/index.html', label: 'Préstamos' },
-  { path: '/meta-de-ahorro/', file: 'meta-de-ahorro/index.html', label: 'Meta de ahorro' },
+  { path: '/festivos/', file: 'festivos/index.html', group: 'laboral', label: 'Festivos' },
+  { path: '/salario-neto/', file: 'salario-neto/index.html', group: 'laboral', label: 'Salario neto' },
+  { path: '/horas-extras/', file: 'horas-extras/index.html', group: 'laboral', label: 'Horas extras' },
+  { path: '/prima/', file: 'prima/index.html', group: 'laboral', label: 'Prima' },
+  { path: '/vacaciones/', file: 'vacaciones/index.html', group: 'laboral', label: 'Vacaciones' },
+  { path: '/incapacidad/', file: 'incapacidad/index.html', group: 'laboral', label: 'Incapacidad' },
+  { path: '/cesantias/', file: 'cesantias/index.html', group: 'laboral', label: 'Cesantías' },
+  { path: '/intereses-cesantias/', file: 'intereses-cesantias/index.html', group: 'laboral', label: 'Intereses de cesantías' },
+  { path: '/salario-integral/', file: 'salario-integral/index.html', group: 'laboral', label: 'Salario integral' },
+  { path: '/retencion-fuente/', file: 'retencion-fuente/index.html', group: 'laboral', label: 'Retención en la fuente' },
+  { path: '/liquidacion/', file: 'liquidacion/index.html', group: 'laboral', label: 'Liquidación' },
+  { path: '/interes-compuesto/', file: 'interes-compuesto/index.html', group: 'finanzas', label: 'Interés compuesto' },
+  { path: '/cdt/', file: 'cdt/index.html', group: 'finanzas', label: 'CDT' },
+  { path: '/prestamo/', file: 'prestamo/index.html', group: 'finanzas', label: 'Préstamos' },
+  { path: '/meta-de-ahorro/', file: 'meta-de-ahorro/index.html', group: 'finanzas', label: 'Meta de ahorro' },
   { path: '/privacidad/', file: 'privacidad/index.html', label: 'Privacidad', legal: true },
   { path: '/terminos/', file: 'terminos/index.html', label: 'Términos', legal: true },
   { path: '/contacto/', file: 'contacto/index.html', label: 'Contacto', legal: true },
@@ -30,14 +30,30 @@ const PAGES = [
 const SITE_URL = process.env.SITE_URL
   || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://example.com')
 
+const GROUPS = [
+  { id: 'laboral', label: 'Laborales' },
+  { id: 'finanzas', label: 'Finanzas' },
+]
+
 const header = (current) => `
 <header class="top">
   <div class="wrap top-inner">
     <a class="logo" href="/"><b>$</b>${SITE}</a>
     <nav class="menu" aria-label="Calculadoras">
-      ${PAGES.slice(1).filter((p) => !p.legal).map((p) => `<a href="${p.path}"${p.path === current ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
+      ${GROUPS.map((g) => {
+        const items = PAGES.filter((p) => p.group === g.id)
+        const active = items.some((p) => p.path === current)
+        return `<details class="dd${active ? ' has-current' : ''}"><summary>${g.label}</summary><div class="dd-list">${items.map((p) => `<a href="${p.path}"${p.path === current ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}</div></details>`
+      }).join('')}
     </nav>
   </div>
+  <script>
+    (function () {
+      var all = document.querySelectorAll('.dd');
+      all.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) all.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+      document.addEventListener('click', function (e) { all.forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+    })();
+  </script>
 </header>`
 
 const footer = `
@@ -49,7 +65,7 @@ const footer = `
 </footer>`
 
 // Nombre del sitio para Google (en vez de "Vercel") y vista previa al compartir
-const SITE_NAME = 'Calculadoras Laborales'
+const SITE_NAME = 'Calculadoras Colombia'
 const seo = (page) => {
   const og = `<meta property="og:site_name" content="${SITE_NAME}" />
 <meta property="og:type" content="website" />

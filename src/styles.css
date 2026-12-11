@@ -144,3 +144,18 @@ details p { padding-bottom: 14px; }
 .table-wrap th, .table-wrap td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .table-wrap th:first-child, .table-wrap td:first-child { text-align: left; }
 .table-wrap thead th { position: sticky; top: 0; background: var(--surface); }
+
+/* Menu agrupado (Laborales / Finanzas) */
+.dd { position: relative; }
+.dd summary { list-style: none; cursor: pointer; font-size: .9375rem; font-weight: 700; padding: 8px 16px; border-radius: 999px; opacity: .9; user-select: none; }
+.dd summary::-webkit-details-marker { display: none; }
+.dd summary::after { content: ' ▾'; font-size: .75em; }
+.dd summary:hover, .dd[open] summary { background: rgba(255,255,255,.1); opacity: 1; }
+.dd.has-current summary { background: var(--accent); color: var(--ink); opacity: 1; }
+.dd-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; display: grid; min-width: 230px; padding: 8px; border-radius: 14px; background: var(--ink, #12223f); border: 1px solid rgba(255,255,255,.15); box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+.dd-list a { border-radius: 10px; }
+@media (max-width: 720px) {
+  .menu { overflow: visible; flex-wrap: wrap; justify-content: flex-start; }
+  .dd { flex: 1 1 140px; }
+  .dd-list { position: static; margin-top: 6px; min-width: 0; box-shadow: none; }
+}

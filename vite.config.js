@@ -51,6 +51,7 @@ const header = (current) => `
     (function () {
       var all = document.querySelectorAll('.dd');
       all.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) all.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+      if (window.matchMedia('(hover: hover) and (min-width: 721px)').matches) { all.forEach(function (d) { d.addEventListener('mouseenter', function () { all.forEach(function (o) { o.open = (o === d); }); }); d.addEventListener('mouseleave', function () { d.open = false; }); }); }
       document.addEventListener('click', function (e) { all.forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
     })();
   </script>

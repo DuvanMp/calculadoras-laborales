@@ -194,3 +194,31 @@ console.log('✓ Todas las pruebas pasaron')
   assert.ok(b.aplicado <= b.limite)
   console.log('✓ Retención en la fuente')
 }
+
+// ── Finanzas personales ──
+{
+  const { interesCompuesto, cdt, prestamo, metaAhorro, eaAMensual } = await import('./finanzas.js')
+  assert.ok(Math.abs(eaAMensual(0.1) - 0.007974) < 1e-6)
+  const ic = interesCompuesto({ inicial: 1000000, aporte: 200000, tasaEA: 0.1, anos: 20 })
+  assert.equal(Math.round(ic.final), 150379346)
+  assert.equal(ic.aportado, 49000000)
+  assert.equal(ic.porAno.length, 20)
+  // Sin tasa: el saldo es lo aportado
+  assert.equal(interesCompuesto({ inicial: 100, aporte: 10, tasaEA: 0, anos: 1 }).final, 220)
+  // CDT a 1 año exacto: intereses = monto × tasa
+  assert.equal(Math.round(cdt({ monto: 10000000, tasaEA: 0.1, dias: 365 }).bruto), 1000000)
+  const c = cdt({ monto: 10000000, tasaEA: 0.09, dias: 360, retencion: 0.04 })
+  assert.equal(Math.round(c.bruto), 887140)
+  assert.equal(Math.round(c.neto), 851654)
+  // Préstamo
+  const p = prestamo({ monto: 20000000, tasa: 0.24, tipo: 'ea', meses: 36 })
+  assert.equal(Math.round(p.cuota), 760761)
+  assert.ok(p.tabla.at(-1).saldo < 1)
+  assert.equal(prestamo({ monto: 1200, tasa: 0, meses: 12 }).cuota, 100)
+  assert.ok(Math.abs(prestamo({ monto: 1, tasa: 0.02, tipo: 'mv', meses: 1 }).tasaEA - 0.26824) < 1e-5)
+  // Meta de ahorro
+  assert.equal(Math.round(metaAhorro({ meta: 30000000, inicial: 2000000, anos: 3, tasaEA: 0.09 }).mensual), 669603)
+  assert.equal(metaAhorro({ meta: 1200, inicial: 0, anos: 1, tasaEA: 0 }).mensual, 100)
+  assert.equal(metaAhorro({ meta: 100, inicial: 1000, anos: 1, tasaEA: 0.1 }).mensual, 0)
+  console.log('✓ Finanzas personales')
+}

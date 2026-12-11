@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de CDT 2026: intereses y retención en la fuente | Colombia</title>
+  <meta name="description" content="Simulador de CDT para Colombia: calcula los intereses de tu CDT según la tasa E.A. y el plazo, con retención en la fuente y rentabilidad neta." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!--HEADER-->
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">Finanzas personales</span>
+        <h1>Simulador de CDT</h1>
+        <p>Calcula cuánto te pagará tu CDT al vencimiento, cuánto te descuentan de retención en la fuente y tu rentabilidad real.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool">
+        <form onsubmit="return false">
+          <label class="field">Monto a invertir
+            <input id="monto" inputmode="numeric" autocomplete="off" />
+          </label>
+          <label class="field">Tasa que ofrece el banco (% E.A.)
+            <input id="tasa" inputmode="decimal" value="9" />
+          </label>
+          <label class="field">Plazo en días
+            <input id="dias" inputmode="numeric" value="360" />
+          </label>
+          <div class="quick"><button type="button" data-dias="90">90 días</button><button type="button" data-dias="180">180 días</button><button type="button" data-dias="360">360 días</button><button type="button" data-dias="540">540 días</button></div>
+          <label class="field">Retención en la fuente (%)
+            <input id="retencion" inputmode="decimal" value="4" />
+            <small>A los rendimientos de un CDT generalmente se les retiene el 4 %.</small>
+          </label>
+        </form>
+        <div class="result" aria-live="polite">
+          <span class="big-label">Recibirás al vencimiento</span>
+          <span class="big" id="total">$0</span>
+          <dl class="lines">
+            <div><dt>Intereses netos</dt><dd id="r-neto">$0</dd></div>
+            <div><dt>Intereses brutos</dt><dd id="r-bruto">$0</dd></div>
+            <div class="minus"><dt>Retención en la fuente</dt><dd id="r-ret">$0</dd></div>
+            <div><dt>Rentabilidad neta E.A.</dt><dd id="r-ea">0 %</dd></div>
+            <div><dt>Equivale a ganar al mes</dt><dd id="r-mes">$0</dd></div>
+          </dl>
+          <p class="note">Al retirar de una cuenta puede aplicarse el 4 × 1.000 (GMF), salvo que la cuenta esté marcada como exenta.</p>
+          <button class="share" id="share" type="button">Compartir resultado</button>
+        </div>
+      </div>
+
+      <article class="content narrow">
+        <section>
+          <h2>¿Cómo se calculan los intereses de un CDT?</h2>
+          <p>Los bancos publican la tasa de los CDT como efectiva anual (E.A.). Para un plazo distinto a un año, los intereses se calculan así:</p>
+          <p class="formula">Intereses = monto × [(1 + E.A.)^(días ÷ 365) − 1]</p>
+          <p>Sobre esos intereses el banco descuenta la retención en la fuente. Lo que queda son los intereses netos, que recibes con tu capital al vencimiento o cada periodo si elegiste pago periódico.</p>
+        </section>
+        <section>
+          <h2>Antes de abrir un CDT</h2>
+          <ul>
+            <li><strong>Compara tasas:</strong> entre bancos, sobre todo digitales, la diferencia puede ser de varios puntos.</li>
+            <li><strong>Elige bien el plazo:</strong> no podrás usar el dinero hasta el vencimiento.</li>
+            <li><strong>Revisa la renovación automática:</strong> muchos CDT se renuevan solos a la tasa del momento.</li>
+            <li><strong>Verifica la entidad:</strong> que esté vigilada por la Superintendencia Financiera.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Preguntas frecuentes</h2>
+          <details><summary>¿Qué es un CDT?</summary><p>Un Certificado de Depósito a Término: le prestas tu dinero al banco por un plazo fijo y a cambio recibes una tasa de interés acordada desde el inicio.</p></details>
+          <details><summary>¿Puedo retirar el dinero antes del plazo?</summary><p>Por lo general no. El dinero queda inmovilizado hasta el vencimiento.</p></details>
+          <details><summary>¿Los CDT están asegurados?</summary><p>Los CDT de entidades inscritas en Fogafín tienen seguro de depósitos hasta cierto monto por persona y entidad. Consulta el valor vigente en Fogafín.</p></details>
+          <details><summary>¿CDT o cuenta de alta rentabilidad?</summary><p>El CDT suele pagar algo más a cambio de no poder sacar el dinero. La cuenta te deja retirarlo cuando quieras. Compara las tasas vigentes.</p></details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <!--FOOTER-->
+  <script type="module" src="/src/cdt.js"></script>
+</body>
+</html>

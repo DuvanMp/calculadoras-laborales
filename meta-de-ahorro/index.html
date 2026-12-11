@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de meta de ahorro: cuánto ahorrar cada mes | Colombia</title>
+  <meta name="description" content="Calcula cuánto debes ahorrar cada mes para tu meta: viaje, carro, cuota inicial de vivienda o fondo de emergencia, con los intereses de tu ahorro." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!--HEADER-->
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">Finanzas personales</span>
+        <h1>Calculadora de meta de ahorro</h1>
+        <p>¿Quieres reunir dinero para un viaje, un carro o la cuota inicial de tu casa? Descubre cuánto ahorrar cada mes.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool">
+        <form onsubmit="return false">
+          <label class="field">¿Cuánto quieres reunir?
+            <input id="meta" inputmode="numeric" autocomplete="off" />
+          </label>
+          <label class="field">¿Cuánto tienes ahorrado hoy?
+            <input id="inicial" inputmode="numeric" autocomplete="off" />
+          </label>
+          <div class="row">
+            <label class="field">Plazo en años
+              <input id="anos" inputmode="decimal" value="3" />
+            </label>
+            <label class="field">Rentabilidad (% E.A.)
+              <input id="tasa" inputmode="decimal" value="9" />
+            </label>
+          </div>
+          <p class="note">Usa la tasa de tu cuenta de ahorro, CDT o inversión. Si guardas el dinero sin rentabilidad, escribe 0.</p>
+        </form>
+        <div class="result" aria-live="polite">
+          <span class="big-label">Debes ahorrar al mes</span>
+          <span class="big" id="total">$0</span>
+          <dl class="lines">
+            <div><dt>Total que aportarás</dt><dd id="r-aportado">$0</dd></div>
+            <div><dt>Intereses que ganarás</dt><dd id="r-int">$0</dd></div>
+            <div><dt>Al mes sin intereses</dt><dd id="r-sin">$0</dd></div>
+            <div><dt>Meses</dt><dd id="r-meses">0</dd></div>
+          </dl>
+          <p class="note" id="r-nota"></p>
+          <button class="share" id="share" type="button">Compartir resultado</button>
+        </div>
+      </div>
+
+      <article class="content narrow">
+        <section>
+          <h2>Cómo usar esta calculadora</h2>
+          <p>Define una meta concreta y un plazo realista. La calculadora tiene en cuenta lo que ya tienes y los intereses que ganará tu dinero, así que el aporte mensual es menor que si lo guardaras sin rentabilidad. Compara con "Al mes sin intereses" para ver cuánto te ayudan.</p>
+          <p class="formula">Aporte = [meta − ahorro inicial × (1 + i)ⁿ] × i ÷ [(1 + i)ⁿ − 1]</p>
+        </section>
+        <section>
+          <h2>Consejos para cumplir tu meta</h2>
+          <ul>
+            <li><strong>Automatiza el ahorro:</strong> programa una transferencia el día que recibes el sueldo.</li>
+            <li><strong>Separa el dinero:</strong> usa una cuenta o bolsillo solo para esa meta.</li>
+            <li><strong>Primero un fondo de emergencia</strong> de 3 a 6 meses de gastos.</li>
+            <li><strong>Usa la prima y las cesantías</strong> para adelantar tu meta.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Preguntas frecuentes</h2>
+          <details><summary>¿Dónde guardar el dinero de una meta?</summary><p>Para metas de menos de 2 o 3 años, lo usual es una cuenta de alta rentabilidad o un CDT, porque son estables. Para metas largas, algunas personas usan fondos de inversión, que pueden rendir más pero suben y bajan.</p></details>
+          <details><summary>¿Qué pasa si la tasa cambia?</summary><p>El resultado cambia. Vuelve a calcular cada cierto tiempo con la tasa actual y ajusta tu aporte.</p></details>
+          <details><summary>¿Debo incluir la inflación?</summary><p>Sí, si la meta es a varios años. Algo que cuesta 10 millones hoy, con 5 % de inflación anual, costará cerca de 11,6 millones en 3 años.</p></details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <!--FOOTER-->
+  <script type="module" src="/src/meta-ahorro.js"></script>
+</body>
+</html>

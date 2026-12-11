@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de préstamos: cuota mensual y tabla de amortización | Colombia</title>
+  <meta name="description" content="Calcula la cuota mensual de tu crédito, el total de intereses y la tabla de amortización. Acepta tasa efectiva anual (E.A.) o mes vencido (M.V.)." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!--HEADER-->
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">Finanzas personales</span>
+        <h1>Calculadora de préstamos y créditos</h1>
+        <p>Calcula tu cuota mensual, cuánto pagarás en intereses y cómo baja tu deuda mes a mes.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool">
+        <form onsubmit="return false">
+          <label class="field">Monto del préstamo
+            <input id="monto" inputmode="numeric" autocomplete="off" />
+          </label>
+          <div class="row">
+            <label class="field">Tasa de interés (%)
+              <input id="tasa" inputmode="decimal" value="24" />
+            </label>
+            <label class="field">Tipo de tasa
+              <select id="tipo"><option value="ea">E.A. (anual)</option><option value="mv">M.V. (mensual)</option></select>
+            </label>
+          </div>
+          <label class="field">Plazo en meses
+            <input id="meses" inputmode="numeric" value="36" />
+          </label>
+          <div class="quick"><button type="button" data-meses="12">12</button><button type="button" data-meses="24">24</button><button type="button" data-meses="36">36</button><button type="button" data-meses="48">48</button><button type="button" data-meses="60">60</button><button type="button" data-meses="72">72</button></div>
+        </form>
+        <div class="result" aria-live="polite">
+          <span class="big-label">Cuota mensual</span>
+          <span class="big" id="total">$0</span>
+          <dl class="lines">
+            <div><dt>Total a pagar</dt><dd id="r-total">$0</dd></div>
+            <div class="minus"><dt>Total de intereses</dt><dd id="r-int">$0</dd></div>
+            <div><dt>Tasa mensual</dt><dd id="r-mv">0 %</dd></div>
+            <div><dt>Tasa efectiva anual</dt><dd id="r-ea">0 %</dd></div>
+          </dl>
+          <p class="note">La cuota no incluye seguros ni otros cargos que tu entidad pueda sumar.</p>
+          <button class="share" id="share" type="button">Compartir resultado</button>
+        </div>
+      </div>
+
+      <section class="chart-card">
+        <details><summary>Ver tabla de amortización</summary>
+          <div class="table-wrap"><table><thead><tr><th>Mes</th><th>Cuota</th><th>Intereses</th><th>Abono a capital</th><th>Saldo</th></tr></thead><tbody id="tabla"></tbody></table></div>
+        </details>
+      </section>
+
+      <article class="content narrow">
+        <section>
+          <h2>¿Cómo funciona un préstamo de cuota fija?</h2>
+          <p>Pagas el mismo valor cada mes. Esa cuota tiene dos partes: los intereses del mes, calculados sobre lo que todavía debes, y un abono a capital que reduce la deuda. Como la deuda baja, cada mes pagas menos intereses y más capital.</p>
+          <p class="formula">Cuota = monto × i ÷ [1 − (1 + i)^−n]</p>
+          <p>Donde <em>i</em> es la tasa mensual y <em>n</em> el número de cuotas. Si el banco te da la tasa E.A., se convierte a mensual con (1 + E.A.)^(1/12) − 1.</p>
+        </section>
+        <section>
+          <h2>Cómo pagar menos intereses</h2>
+          <ul>
+            <li><strong>Elige el plazo más corto que puedas pagar:</strong> la cuota sube, pero los intereses bajan mucho.</li>
+            <li><strong>Haz abonos a capital</strong> con la prima o ingresos extra.</li>
+            <li><strong>Compara la tasa E.A.</strong> entre entidades y pregunta por compra de cartera.</li>
+            <li><strong>Evita diferir compras grandes en la tarjeta de crédito</strong>, que suele tener las tasas más altas.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Preguntas frecuentes</h2>
+          <details><summary>¿Qué diferencia hay entre tasa E.A. y M.V.?</summary><p>La E.A. es anual e incluye la capitalización. La M.V. es la que se cobra cada mes. Por ejemplo, 2 % M.V. equivale a cerca de 26,8 % E.A.</p></details>
+          <details><summary>¿La cuota incluye seguros?</summary><p>No. Muchos bancos suman un seguro de vida deudores u otros cargos. Pide siempre el costo total del crédito.</p></details>
+          <details><summary>¿Conviene hacer abonos a capital?</summary><p>Generalmente sí: reducen el saldo sobre el que se calculan los intereses, así pagas menos en total o terminas antes.</p></details>
+          <details><summary>¿Qué es la tasa de usura?</summary><p>Es la tasa máxima que se puede cobrar legalmente en Colombia. La certifica la Superintendencia Financiera y cambia periódicamente.</p></details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <!--FOOTER-->
+  <script type="module" src="/src/prestamo.js"></script>
+</body>
+</html>

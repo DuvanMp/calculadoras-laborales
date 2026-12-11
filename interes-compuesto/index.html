@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de interés compuesto con aportes mensuales | Colombia</title>
+  <meta name="description" content="Calcula cuánto crece tu dinero con interés compuesto y aportes mensuales. Gráfico año por año, tabla detallada y tasa efectiva anual (E.A.)." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!--HEADER-->
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill">Finanzas personales</span>
+        <h1>Calculadora de interés compuesto</h1>
+        <p>Descubre cuánto puede crecer tu dinero si inviertes una cantidad inicial y haces aportes cada mes.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool">
+        <form onsubmit="return false">
+          <label class="field">Inversión inicial
+            <input id="inicial" inputmode="numeric" autocomplete="off" />
+          </label>
+          <label class="field">Aporte mensual
+            <input id="aporte" inputmode="numeric" autocomplete="off" />
+          </label>
+          <div class="row">
+            <label class="field">Tasa anual (% E.A.)
+              <input id="tasa" inputmode="decimal" value="10" />
+            </label>
+            <label class="field">Años
+              <input id="anos" inputmode="numeric" value="20" />
+            </label>
+          </div>
+          <p class="note">Un CDT o una cuenta de alta rentabilidad paga una tasa fija. Un fondo del S&amp;P 500 ha rendido cerca de 10 % anual en promedio histórico, sin garantía.</p>
+        </form>
+        <div class="result" aria-live="polite">
+          <span class="big-label">Total acumulado</span>
+          <span class="big" id="total">$0</span>
+          <dl class="lines">
+            <div><dt>Total aportado</dt><dd id="r-aportado">$0</dd></div>
+            <div><dt>Intereses ganados</dt><dd id="r-intereses">$0</dd></div>
+            <div><dt>Tu dinero se multiplicó</dt><dd id="r-veces">—</dd></div>
+          </dl>
+          <p class="note">Valores nominales, sin descontar inflación ni comisiones.</p>
+          <button class="share" id="share" type="button">Compartir resultado</button>
+        </div>
+      </div>
+
+      <section class="chart-card" id="grafico">
+        <h2>Crecimiento año por año</h2>
+        <div class="legend"><span><i class="s1"></i>Aportes</span><span><i class="s2"></i>Intereses</span></div>
+        <div class="plot"></div>
+        <div class="tip" id="tip" hidden></div>
+        <details><summary>Ver tabla año por año</summary>
+          <div class="table-wrap"><table><thead><tr><th>Año</th><th>Aportado</th><th>Intereses</th><th>Saldo</th></tr></thead><tbody id="tabla"></tbody></table></div>
+        </details>
+      </section>
+
+      <article class="content narrow">
+        <section>
+          <h2>¿Cómo funciona el interés compuesto?</h2>
+          <p>Con el interés compuesto, los intereses que ganas se suman a tu capital y empiezan a generar sus propios intereses: es "interés sobre interés". Al principio parece poco, pero con los años el efecto se vuelve enorme. En el ejemplo inicial, después de 20 años la mayor parte del dinero final viene de los intereses, no de tus aportes.</p>
+          <p class="formula">Valor final = capital × (1 + i)ⁿ</p>
+          <p>Con aportes mensuales, la calculadora convierte la tasa efectiva anual en mensual, (1 + E.A.)^(1/12) − 1, y suma cada aporte al final de cada mes.</p>
+        </section>
+        <section>
+          <h2>Consejos para aprovecharlo</h2>
+          <ul>
+            <li><strong>Empieza lo antes posible:</strong> el tiempo es el factor más poderoso.</li>
+            <li><strong>Aporta de forma constante:</strong> aunque sea poco, un aporte fijo hace una gran diferencia.</li>
+            <li><strong>No retires los intereses:</strong> si los sacas, pierdes el efecto compuesto.</li>
+            <li><strong>Cuida las comisiones:</strong> 1 % o 2 % anual reduce mucho el resultado a largo plazo.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Preguntas frecuentes</h2>
+          <details><summary>¿Qué tasa debo usar?</summary><p>La que te pague tu ahorro o inversión. Un CDT o una cuenta de alta rentabilidad tiene una tasa conocida. Un fondo indexado al S&amp;P 500 ha rendido históricamente cerca de 10 % anual en dólares, con años buenos y malos.</p></details>
+          <details><summary>¿Qué es la tasa efectiva anual (E.A.)?</summary><p>Es la tasa que muestra cuánto crece realmente tu dinero en un año, incluyendo la capitalización. Así publican las tasas los bancos en Colombia.</p></details>
+          <details><summary>¿La calculadora tiene en cuenta la inflación?</summary><p>No. Para estimar el valor real, resta la inflación esperada a la tasa: 10 % de rentabilidad con 5 % de inflación es cerca de 5 % real.</p></details>
+        </section>
+      </article>
+    </div>
+  </main>
+  <!--FOOTER-->
+  <script type="module" src="/src/interes-compuesto.js"></script>
+</body>
+</html>

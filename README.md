@@ -6,6 +6,10 @@ Sitio estático con herramientas gratuitas para trabajadores en Colombia:
 - `/prima/` — prima de servicios por semestre
 - `/cesantias/` — cesantías e intereses del 12 %
 - `/liquidacion/` — liquidación de contrato (cesantías, intereses, prima, vacaciones e indemnización art. 64 CST)
+- `/interes-compuesto/` — interés compuesto con aportes mensuales (gráfico y tabla por año)
+- `/cdt/` — simulador de CDT con retención en la fuente
+- `/prestamo/` — cuota fija y tabla de amortización (tasa E.A. o M.V.)
+- `/meta-de-ahorro/` — aporte mensual para llegar a una meta
 - `/festivos/` — próximo festivo, puentes y calendario (calculado con la Ley Emiliani, sirve para cualquier año)
 
 Cada herramienta es una página HTML independiente, con su propio título y descripción, lo que ayuda a que Google la encuentre.

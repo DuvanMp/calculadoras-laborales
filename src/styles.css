@@ -167,3 +167,4 @@ details p { padding-bottom: 14px; }
 .menu .dd.has-current summary { color: var(--ink); }
 .menu .dd-list a { display: block; color: #fff; }
 .menu .dd-list a[aria-current='page'] { color: var(--ink); }
+.table-wrap td:first-child, .table-wrap th:first-child { text-align: left; white-space: normal; }
